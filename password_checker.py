@@ -2,56 +2,49 @@ import re
 
 def check_password_strength(password):
     score = 0
-    advice = []
+    feedback = []
 
-    if len(password) >= 12:
-        score += 2
-    elif len(password) >= 8:
+    if len(password) >= 8:
         score += 1
     else:
-        advice.append("Use 12 or more characters")
+        feedback.append("Password 8 characters-ku mela irukanum")
 
     if re.search(r"[A-Z]", password):
         score += 1
     else:
-        advice.append("Add uppercase letters (A-Z)")
+        feedback.append("Oru Capital Letter add pannu")
 
     if re.search(r"[a-z]", password):
         score += 1
     else:
-        advice.append("Add lowercase letters (a-z)")
+        feedback.append("Oru Small Letter add pannu")
 
     if re.search(r"[0-9]", password):
         score += 1
     else:
-        advice.append("Add numbers (0-9)")
+        feedback.append("Oru Number add pannu")
 
     if re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
         score += 1
     else:
-        advice.append("Add special characters (!@#$)")
+        feedback.append("Oru Special Character add pannu (!@#$)")
 
-    if score >= 6:
-        strength = "Strong"
-    elif score >= 4:
-        strength = "Medium"
+    if score <= 2:
+        strength = "WEAK 🔴"
+    elif score <= 4:
+        strength = "MEDIUM 🟡"
     else:
-        strength = "Weak"
+        strength = "STRONG 🟢"
 
-    return strength, advice
+    return strength, feedback
 
-# Test passwords
-test_passwords = ["123456", "password", "hello123", "MyPass123", "Strong@Pass123", "Test@12345"]
+password = input("Enter your password: ")
+strength, feedback = check_password_strength(password)
 
-for pwd in test_passwords:
-    strength, advice = check_password_strength(pwd)
-    print(f"Password: {pwd} -> {strength}")
-    if advice:
-        print(f"  Advice: {advice}")
-
-# User input
-user_pwd = input("\nEnter your password to check: ")
-strength, advice = check_password_strength(user_pwd)
-print(f"\nYour password is: {strength}")
-if advice:
-    print(f"Advice: {advice}")
+print(f"\nPassword Strength: {strength}")
+if feedback:
+    print("\nImprove panna:")
+    for f in feedback:
+        print(f"- {f}")
+else:
+    print("Super! Strong password! 💪")
